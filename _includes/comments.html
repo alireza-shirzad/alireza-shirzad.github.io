@@ -1,0 +1,18 @@
+<section class="post-comments" dir="ltr">
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ site.giscus.repo }}"
+    data-repo-id="{{ site.giscus.repo_id }}"
+    data-category="{{ site.giscus.category }}"
+    data-category-id="{{ site.giscus.category_id }}"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="{{ site.giscus.theme | default: 'dark' }}"
+    data-lang="{% if page.lang == 'fa' %}fa{% else %}en{% endif %}"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+  <noscript><p class="muted">Enable JavaScript to see the comments.</p></noscript>
+</section>

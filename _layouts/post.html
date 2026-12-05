@@ -3,11 +3,13 @@ layout: default
 ---
 {% assign words = content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 200 | plus: 1 %}
-<article class="post">
+{% if page.lang == "fa" %}{% assign dir = "rtl" %}{% else %}{% assign dir = "ltr" %}{% endif %}
+<article class="post" lang="{{ page.lang | default: 'en' }}" dir="{{ dir }}">
   <header class="post-header">
-    <p class="post-meta">
+    <p class="post-meta" dir="ltr">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       <span class="dot">·</span> {{ minutes }} min read
+      <span class="dot">·</span>{% include lang-badge.html lang=page.lang %}
       {% if page.tags.size > 0 %}<span class="dot">·</span>
         {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
       {% endif %}
@@ -20,12 +22,14 @@ layout: default
     {{ content }}
   </div>
 
-  <nav class="post-nav">
+  {% if page.comments and site.giscus.repo %}{% include comments.html %}{% endif %}
+
+  <nav class="post-nav" dir="ltr">
     {% if page.previous %}
-      <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title }}</a>
+      <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}"><span>← Older</span><bdi lang="{{ page.previous.lang | default: 'en' }}">{{ page.previous.title }}</bdi></a>
     {% else %}<span></span>{% endif %}
     {% if page.next %}
-      <a class="post-nav-link next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title }}</a>
+      <a class="post-nav-link next" href="{{ page.next.url | relative_url }}"><span>Newer →</span><bdi lang="{{ page.next.lang | default: 'en' }}">{{ page.next.title }}</bdi></a>
     {% endif %}
   </nav>
 </article>

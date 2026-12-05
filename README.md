@@ -25,17 +25,29 @@ bundle exec jekyll serve --livereload
 ./new-post.sh "Title of the post" crypto,snarks
 ```
 
-That creates `_posts/YYYY-MM-DD-title-of-the-post.md`. Edit it, push, done. Front matter:
+That creates `_posts/YYYY-MM-DD-title-of-the-post.md`. Edit it, push, done.
+
+For a Persian post, pass `--fa` and an English URL slug (a Persian title can't become a URL):
+
+```bash
+./new-post.sh --fa my-url-slug "عنوان نوشته" tag1,tag2
+```
+
+Persian posts (`lang: fa`) render right-to-left in Sahel; code and math stay left-to-right. The blog index shows a language badge (`EN` / `فارسی`) next to every post.
+
+Front matter:
 
 ```yaml
 ---
 title: "Title"
 subtitle: optional one-liner
 tags: [crypto, snarks]
+lang: en          # default; `fa` for Persian
 math: true        # default; set false to skip loading KaTeX
 ---
 ```
 
+- Comments: every post gets a [giscus](https://giscus.app) comment box (readers sign in with GitHub; comments live in the repo's Discussions tab). Add `comments: false` to a post's front matter to hide it. Settings are under `giscus:` in `_config.yml`.
 - `<!--more-->` marks the end of the excerpt shown on the blog index.
 - Math: `$$ ... $$` (inline on one line, display on its own lines).
 - Code: fenced blocks with a language, highlighted at build time.

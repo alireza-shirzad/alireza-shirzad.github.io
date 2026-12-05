@@ -1,0 +1,6 @@
+{%- comment -%} Language badge for a post. Usage: {% include lang-badge.html lang=post.lang %} {%- endcomment -%}
+{%- if include.lang == "fa" -%}
+<span class="lang-badge" lang="fa" title="Persian">فارسی</span>
+{%- else -%}
+<span class="lang-badge" title="English">EN</span>
+{%- endif -%}

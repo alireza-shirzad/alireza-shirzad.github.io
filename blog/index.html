@@ -15,13 +15,15 @@ show_title: false
 
 <ul class="post-list">
   {% for post in site.posts %}
+  {% if post.lang == "fa" %}{% assign dir = "rtl" %}{% else %}{% assign dir = "ltr" %}{% endif %}
   <li>
     <p class="post-meta">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <span class="dot">·</span>{% include lang-badge.html lang=post.lang %}
       {% if post.tags.size > 0 %}<span class="dot">·</span>{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
     </p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <div class="excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</div>
+    <h3 lang="{{ post.lang | default: 'en' }}" dir="{{ dir }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <div class="excerpt" lang="{{ post.lang | default: 'en' }}" dir="{{ dir }}">{{ post.excerpt | strip_html | truncatewords: 40 }}</div>
   </li>
   {% endfor %}
 </ul>

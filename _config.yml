@@ -27,6 +27,14 @@ blog_description: Notes on cryptography, proof systems, and whatever else I'm th
 permalink: /blog/:year/:title/
 excerpt_separator: "<!--more-->"
 
+# Comments (giscus — stored as GitHub Discussions on the site repo; https://giscus.app)
+giscus:
+  repo: alireza-shirzad/alireza-shirzad.github.io
+  repo_id: R_kgDOM4S4ng
+  category: Announcements
+  category_id: DIC_kwDOM4S4ns4Ci-Lx
+  theme: transparent_dark
+
 # Build
 markdown: kramdown
 highlighter: rouge
@@ -52,7 +60,8 @@ defaults:
     values:
       layout: post
       math: true
-      comments: false
+      comments: true           # set `comments: false` in a post to hide its comment box
+      lang: en                 # set `lang: fa` in a post's front matter for Persian
   - scope:
       path: ""
     values:
